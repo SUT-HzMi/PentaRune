@@ -20,10 +20,17 @@ class ConfigTab extends StatelessWidget {
         Opacity(
           opacity: enabled ? 1 : 0.45,
           child: RunePanel(
+            child: _BoardTools(ble: ble, enabled: enabled),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Opacity(
+          opacity: enabled ? 1 : 0.45,
+          child: RunePanel(
             child: Column(
               children: [
                 SectionTitle(
-                  '灯光',
+                  '灯光亮度',
                   action: IconButton(
                     tooltip: '重新读取',
                     onPressed: enabled ? ble.refresh : null,
@@ -73,13 +80,6 @@ class ConfigTab extends StatelessWidget {
         Opacity(
           opacity: enabled ? 1 : 0.45,
           child: RunePanel(
-            child: _BoardTools(ble: ble, enabled: enabled),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Opacity(
-          opacity: enabled ? 1 : 0.45,
-          child: RunePanel(
             child: _Maintenance(ble: ble, enabled: enabled),
           ),
         ),
@@ -117,22 +117,18 @@ class _BoardTools extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionTitle('板卡状态'),
+        const SectionTitle('板卡调试'),
         const SizedBox(height: 10),
-        Wrap(
-          spacing: 16,
-          runSpacing: 8,
-          children: [
-            for (var i = 0; i < 5; i++)
-              indicator('装甲${i + 1}', ble.boardStatus & (1 << i) != 0),
-            indicator('电机板', ble.boardStatus & (1 << 5) != 0),
-          ],
-        ),
-        const SizedBox(height: 18),
-        const SectionTitle('装甲板调试'),
-        const SizedBox(height: 6),
         for (var i = 0; i < 5; i++)
           _BoardDebugRow(ble: ble, board: i, enabled: enabled),
+        const SizedBox(height: 8),
+        Padding(
+          padding: const EdgeInsets.only(top: 10, bottom: 6),
+          child: Text(
+            '电机板 ：${(ble.boardStatus & (1 << 5) != 0 )?'在线':'离线'}',
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+        ),
         const SizedBox(height: 8),
         _MotorSpeedControl(ble: ble, enabled: enabled),
       ],
@@ -184,7 +180,7 @@ class _BoardDebugRow extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 10, bottom: 6),
           child: Text(
-            '装甲板 ${board + 1}',
+            '装甲模块 ${board + 1}：${(ble.boardStatus & (1 << board) != 0 )?'在线':'离线'}',
             style: Theme.of(context).textTheme.labelLarge,
           ),
         ),
