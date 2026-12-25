@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../ble/codec.dart';
 import '../../ble/ids.dart';
@@ -169,12 +169,12 @@ class _BoardDebugRow extends StatelessWidget {
       message: label,
       child: OutlinedButton(
         onPressed: enabled ? () => send(command) : null,
-        child: Text(label),
         style: OutlinedButton.styleFrom(
           visualDensity: VisualDensity.compact,
           padding: const EdgeInsets.symmetric(horizontal: 8),
           minimumSize: const Size(0, 40),
         ),
+        child: Text(label),
       ),
     );
 
